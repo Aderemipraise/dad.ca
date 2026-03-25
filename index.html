@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAD4LIFE — Wear the Legacy</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; color: #1a1a1a; }
+
+  .store { max-width: 1200px; margin: 0 auto; background: #fff; }
+
+  /* HEADER */
+  .header { background: #1a1a1a; color: #fff; padding: 0 2rem; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 20px rgba(0,0,0,0.4); }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #888; padding: 6px 0; border-bottom: 0.5px solid #2d2d2d; letter-spacing: 1px; }
+  .nav-main { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
+  .logo { font-size: 28px; font-weight: 900; letter-spacing: 4px; color: #fff; text-decoration: none; }
+  .logo span { color: #c8a96e; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: #bbb; text-decoration: none; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: #c8a96e; }
+  .nav-actions { display: flex; gap: 16px; align-items: center; }
+  .nav-icon-btn { background: none; border: none; color: #bbb; cursor: pointer; font-size: 18px; }
+  .cart-btn { background: #c8a96e; color: #1a1a1a; padding: 9px 22px; border-radius: 3px; font-weight: 800; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; border: none; cursor: pointer; transition: background 0.2s; }
+  .cart-btn:hover { background: #d4b87a; }
+
+  /* HERO BANNER */
+  .hero { background: #1a1a1a; position: relative; overflow: hidden; padding: 100px 2rem; text-align: center; }
+  .hero-bg { position: absolute; inset: 0; background: url('https://dad4life.ca/cdn/shop/files/c6eea61f-93e5-4b1f-b478-47bb7759f48e.png?v=1773945385&width=3840') center/cover no-repeat; opacity: 0.15; }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(26,26,26,0.95) 0%, rgba(40,30,10,0.8) 50%, rgba(26,26,26,0.95) 100%); }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-tag { display: inline-block; background: #c8a96e; color: #1a1a1a; font-size: 10px; font-weight: 800; letter-spacing: 4px; text-transform: uppercase; padding: 7px 20px; border-radius: 2px; margin-bottom: 24px; }
+  .hero h1 { font-size: 72px; font-weight: 900; color: #fff; letter-spacing: 8px; text-transform: uppercase; line-height: 1.05; margin-bottom: 20px; }
+  .hero h1 span { color: #c8a96e; }
+  .hero-sub { font-size: 17px; color: #aaa; max-width: 560px; margin: 0 auto 40px; line-height: 1.8; }
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: #c8a96e; color: #1a1a1a; padding: 16px 42px; border-radius: 3px; font-weight: 800; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.2s; }
+  .btn-primary:hover { background: #d4b87a; transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: #fff; padding: 16px 42px; border-radius: 3px; font-weight: 700; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; border: 1.5px solid #c8a96e; cursor: pointer; transition: all 0.2s; }
+  .btn-outline:hover { background: rgba(200,169,110,0.1); }
+
+  /* TRUST BAR */
+  .trust-bar { background: #c8a96e; padding: 13px 2rem; }
+  .trust-items { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; }
+  .trust-item { font-size: 11px; font-weight: 800; color: #1a1a1a; letter-spacing: 2px; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+
+  /* SECTIONS */
+  .section { padding: 70px 2rem; }
+  .section-alt { background: #f8f7f4; }
+  .section-title { text-align: center; margin-bottom: 48px; }
+  .section-title h2 { font-size: 32px; font-weight: 900; letter-spacing: 4px; text-transform: uppercase; color: #1a1a1a; }
+  .section-title p { color: #888; font-size: 14px; margin-top: 10px; letter-spacing: 0.5px; }
+  .gold-line { width: 50px; height: 3px; background: #c8a96e; margin: 14px auto 0; border-radius: 2px; }
+
+  /* CATEGORY CARDS */
+  .cat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .cat-card { background: #1a1a1a; border-radius: 6px; overflow: hidden; cursor: pointer; position: relative; transition: transform 0.2s; }
+  .cat-card:hover { transform: translateY(-4px); }
+  .cat-card img { width: 100%; height: 200px; object-fit: cover; opacity: 0.75; display: block; transition: opacity 0.3s; }
+  .cat-card:hover img { opacity: 0.9; }
+  .cat-label { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.9)); padding: 28px 14px 14px; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+
+  /* PRODUCT GRID */
+  .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .product-card { background: #fff; border: 1px solid #ebebeb; border-radius: 6px; overflow: hidden; transition: all 0.2s; cursor: pointer; }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); border-color: #ddd; }
+  .product-img { width: 100%; height: 240px; object-fit: cover; display: block; background: #f0ede8; }
+  .product-info { padding: 16px; }
+  .product-info h4 { font-size: 13px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px; line-height: 1.45; min-height: 38px; }
+  .product-price { font-size: 16px; font-weight: 800; color: #c8a96e; }
+  .add-btn { display: block; width: 100%; background: #1a1a1a; color: #fff; border: none; padding: 11px; font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; margin-top: 12px; border-radius: 3px; transition: background 0.2s; }
+  .add-btn:hover { background: #c8a96e; color: #1a1a1a; }
+
+  /* ABOUT SECTION */
+  .about-section { background: #1a1a1a; color: #fff; padding: 100px 2rem; }
+  .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1000px; margin: 0 auto; }
+  .about-img-wrap { position: relative; }
+  .about-img { width: 100%; border-radius: 6px; display: block; max-height: 520px; object-fit: cover; }
+  .about-badge { position: absolute; bottom: -20px; right: -20px; background: #c8a96e; color: #1a1a1a; padding: 14px 22px; border-radius: 4px; font-size: 11px; font-weight: 900; letter-spacing: 2px; text-align: center; text-transform: uppercase; line-height: 1.6; }
+  .about-text .tag { font-size: 10px; font-weight: 800; letter-spacing: 4px; color: #c8a96e; text-transform: uppercase; margin-bottom: 16px; display: block; }
+  .about-text h2 { font-size: 36px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; color: #fff; margin-bottom: 24px; line-height: 1.2; }
+  .about-text p { font-size: 15px; color: #bbb; line-height: 1.9; margin-bottom: 18px; }
+  .about-quote { border-left: 3px solid #c8a96e; padding-left: 18px; font-size: 17px; font-style: italic; color: #ddd; margin: 28px 0; line-height: 1.7; }
+  .about-founder { font-size: 13px; color: #777; font-style: italic; margin-top: -8px; margin-bottom: 16px; }
+  .about-cta { color: #c8a96e; font-weight: 800; font-size: 15px; margin-bottom: 28px; letter-spacing: 0.5px; }
+
+  /* NEWSLETTER */
+  .newsletter { background: #f8f7f4; padding: 70px 2rem; text-align: center; }
+  .newsletter h2 { font-size: 28px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; }
+  .newsletter p { color: #888; font-size: 14px; margin-bottom: 30px; }
+  .email-form { display: flex; max-width: 460px; margin: 0 auto; border-radius: 3px; overflow: hidden; border: 1.5px solid #ddd; }
+  .email-form input { flex: 1; padding: 15px 20px; border: none; background: #fff; font-size: 14px; color: #1a1a1a; outline: none; font-family: inherit; }
+  .email-form button { background: #1a1a1a; color: #fff; border: none; padding: 15px 28px; font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; font-family: inherit; transition: background 0.2s; }
+  .email-form button:hover { background: #c8a96e; color: #1a1a1a; }
+
+  /* FOOTER */
+  .footer { background: #111; color: #aaa; padding: 70px 2rem 28px; }
+  .footer-grid { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .footer-logo { font-size: 26px; font-weight: 900; letter-spacing: 4px; color: #fff; margin-bottom: 16px; display: block; }
+  .footer-logo span { color: #c8a96e; }
+  .footer-about { font-size: 13px; line-height: 1.9; color: #666; max-width: 280px; }
+  .footer-social { display: flex; gap: 10px; margin-top: 24px; }
+  .social-icon { width: 36px; height: 36px; border-radius: 50%; background: #1e1e1e; border: 0.5px solid #2d2d2d; display: flex; align-items: center; justify-content: center; color: #888; font-size: 11px; font-weight: 800; cursor: pointer; text-decoration: none; transition: all 0.2s; letter-spacing: 0; }
+  .social-icon:hover { background: #c8a96e; color: #1a1a1a; border-color: #c8a96e; }
+  .footer-col h4 { font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: #fff; margin-bottom: 20px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 12px; }
+  .footer-col ul li a { color: #666; font-size: 13px; text-decoration: none; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: #c8a96e; }
+  .footer-bottom { border-top: 0.5px solid #1e1e1e; padding-top: 24px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; flex-wrap: wrap; gap: 12px; color: #444; }
+  .footer-bottom a { color: #444; text-decoration: none; margin-left: 20px; }
+  .footer-bottom a:hover { color: #c8a96e; }
+
+  /* BANNER QUOTE */
+  .quote-banner { background: #1a1a1a; padding: 50px 2rem; text-align: center; }
+  .quote-banner blockquote { font-size: 22px; font-style: italic; color: #c8a96e; max-width: 680px; margin: 0 auto; line-height: 1.7; letter-spacing: 0.5px; }
+  .quote-banner cite { display: block; font-size: 12px; color: #666; margin-top: 14px; font-style: normal; letter-spacing: 2px; text-transform: uppercase; }
+
+  @media (max-width: 900px) {
+    .hero h1 { font-size: 44px; }
+    .cat-grid { grid-template-columns: repeat(3, 1fr); }
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-inner { grid-template-columns: 1fr; }
+    .about-badge { right: 0; bottom: -10px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    .product-grid { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 32px; }
+    .trust-items { gap: 20px; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="store">
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="top-bar">
+      <span>&#10003; Free shipping on orders over $75 CAD</span>
+      <span>Dad4Life Movement — Worldwide Shipping &#127758;</span>
+    </div>
+    <nav class="nav-main">
+      <a href="#" class="logo">DAD<span>4</span>LIFE</a>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Apparel</a></li>
+        <li><a href="#">Gifts &amp; Accessories</a></li>
+        <li><a href="#">Home &amp; Living</a></li>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="nav-icon-btn">&#128269;</button>
+        <button class="nav-icon-btn">&#128100;</button>
+        <button class="cart-btn">&#128722; Cart (0)</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== HERO BANNER ===== -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag">The Dad4Life Movement</div>
+      <h1>Wear the<br><span>Legacy</span></h1>
+      <p class="hero-sub">For every hardworking dad waking up at 5 AM, pulling double shifts, and showing up for their kids — this is for you. You are seen. You are appreciated.</p>
+      <div class="hero-btns">
+        <button class="btn-primary">Shop the Collection</button>
+        <button class="btn-outline">Our Story</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRUST BAR ===== -->
+  <div class="trust-bar">
+    <div class="trust-items">
+      <div class="trust-item">&#10003;&nbsp; Free Returns</div>
+      <div class="trust-item">&#10003;&nbsp; Worldwide Shipping</div>
+      <div class="trust-item">&#10003;&nbsp; Secure Checkout</div>
+      <div class="trust-item">&#10003;&nbsp; Premium Quality</div>
+      <div class="trust-item">&#10003;&nbsp; Father's Day Ready</div>
+    </div>
+  </div>
+
+  <!-- ===== SHOP BY CATEGORY ===== -->
+  <section class="section section-alt">
+    <div class="section-title">
+      <h2>Shop by Category</h2>
+      <p>Find the perfect gift for every dad</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <img src="https://dad4life.ca/cdn/shop/files/848095974001420256_2048.jpg?v=1773974088&width=600" alt="Apparel">
+        <div class="cat-label">Apparel</div>
+      </div>
+      <div class="cat-card">
+        <img src="https://dad4life.ca/cdn/shop/files/13212530421153368471_2048.jpg?v=1773974489&width=600" alt="Mugs & Drinkware">
+        <div class="cat-label">Mugs &amp; Drinkware</div>
+      </div>
+      <div class="cat-card">
+        <img src="https://dad4life.ca/cdn/shop/files/6466046834781581732_2048.jpg?v=1773975152&width=600" alt="Wall Art">
+        <div class="cat-label">Wall Art</div>
+      </div>
+      <div class="cat-card">
+        <img src="https://dad4life.ca/cdn/shop/files/6375029170945186255_2048.jpg?v=1774064060&width=600" alt="Hats & Accessories">
+        <div class="cat-label">Hats &amp; Accessories</div>
+      </div>
+      <div class="cat-card">
+        <img src="https://dad4life.ca/cdn/shop/files/7858815782623355098_2048.jpg?v=1774152130&width=600" alt="Gifts for Dad">
+        <div class="cat-label">Gifts for Dad</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BEST SELLERS ===== -->
+  <section class="section">
+    <div class="section-title">
+      <h2>Best Sellers</h2>
+      <p>Most loved by dads everywhere</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="product-grid">
+      <div class="product-card">
+        <img class="product-img" src="https://dad4life.ca/cdn/shop/files/9949422668528323363_2048.jpg?v=1773974186&width=600" alt="T-Shirt">
+        <div class="product-info">
+          <h4>Dad 4 Life Father's Day Tee</h4>
+          <div class="product-price">$32.99</div>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img class="product-img" src="https://dad4life.ca/cdn/shop/files/848095974001420256_2048.jpg?v=1773974088&width=600" alt="Hoodie">
+        <div class="product-info">
+          <h4>Dad 4 Life Hoodie — Father &amp; Son</h4>
+          <div class="product-price">$37.23</div>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img class="product-img" src="https://dad4life.ca/cdn/shop/files/12212250284291340054_2048.jpg?v=1773974041&width=600" alt="Sweatshirt">
+        <div class="product-info">
+          <h4>Dad 4 Life Sweatshirt Crewneck</h4>
+          <div class="product-price">$49.39</div>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img class="product-img" src="https://dad4life.ca/cdn/shop/files/13212530421153368471_2048.jpg?v=1773974489&width=600" alt="Mug">
+        <div class="product-info">
+          <h4>Dad4Life Ceramic Mug — 11oz/15oz</h4>
+          <div class="product-price">$10.99</div>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FULL COLLECTION ===== -->
+  <section class="section section-alt">
+    <div class="section-title">
+      <h2>Full Collection</h2>
+      <p>35 products — something for every dad</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="product-grid">
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/4638363919164723221_2048.jpg?v=1774272754&width=500" alt="Flask"><div class="product-info"><h4>6oz Stainless Steel Flask</h4><div class="product-price">$28.99</div><button class="add-btn">Add to Cart</button></div></div>
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/6466046834781581732_2048.jpg?v=1773975152&width=500" alt="Canvas Wall Art"><div class="product-info"><h4>Canvas Wall Art — Father &amp; Child</h4><div class="product-price">$17.17</div><button class="add-btn">Add to Cart</button></div></div>
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/5253275011396267489_2048.jpg?v=1774152346&width=500" alt="Tumbler"><div class="product-info"><h4>Dad 4 Life 20oz Tumbler</h4><div class="product-price">$28.32</div><button class="add-btn">Add to Cart</button></div></div>
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/2367406665150732628_2048.jpg?v=1774272957&width=500" alt="Pizza Peel"><div class="product-info"><h4>Engraved Bamboo Pizza Peel</h4><div class="product-price">$44.99</div><button class="add-btn">Add to Cart</button></div></div>
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/11454459380681921791_2048.jpg?v=1774272389&width=500" alt="Fine Art Print"><div class="product-info"><h4>Fine Art Print — Passepartout Frame</h4><div class="product-price">$29.99</div><button class="add-btn">Add to Cart</button></div></div>
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/12818924173234167990_2048.jpg?v=1774149843&width=500" alt="Long Sleeve Tee"><div class="product-info"><h4>Dad 4 Life Long Sleeve Tee</h4><div class="product-price">$47.38</div><button class="add-btn">Add to Cart</button></div></div>
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/16912861151060681693_2048.jpg?v=1774039848&width=500" alt="Pajama Pants"><div class="product-info"><h4>Dad 4 Life Pajama Pants</h4><div class="product-price">$43.99</div><button class="add-btn">Add to Cart</button></div></div>
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/1662578837328796277_2048.jpg?v=1774272037&width=500" alt="Candle"><div class="product-info"><h4>Scented Soy Candle — Gift Jar</h4><div class="product-price">$14.40</div><button class="add-btn">Add to Cart</button></div></div>
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/2732517278794062333_2048.jpg?v=1774150839&width=500" alt="Tank Top"><div class="product-info"><h4>Dad 4 Life Tank Top</h4><div class="product-price">$24.84</div><button class="add-btn">Add to Cart</button></div></div>
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/4347894834970948290_2048.jpg?v=1774039307&width=500" alt="Trucker Hat"><div class="product-info"><h4>Dad 4 Life Trucker Hat</h4><div class="product-price">$25.64</div><button class="add-btn">Add to Cart</button></div></div>
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/7517587307339020139_2048.jpg?v=1774272672&width=500" alt="Bottle Opener"><div class="product-info"><h4>Dad4Life Bottle Opener</h4><div class="product-price">$15.36</div><button class="add-btn">Add to Cart</button></div></div>
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/7858815782623355098_2048.jpg?v=1774152130&width=500" alt="Coasters"><div class="product-info"><h4>Cork Drink Coasters — Dad &amp; Child</h4><div class="product-price">$7.21</div><button class="add-btn">Add to Cart</button></div></div>
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/3669747505578461305_2048.jpg?v=1774300090&width=500" alt="Cooking Apron"><div class="product-info"><h4>Dad4Life Cooking Apron</h4><div class="product-price">$34.99</div><button class="add-btn">Add to Cart</button></div></div>
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/6375029170945186255_2048.jpg?v=1774064060&width=500" alt="Baseball Cap"><div class="product-info"><h4>Embroidered Baseball Cap</h4><div class="product-price">$32.99</div><button class="add-btn">Add to Cart</button></div></div>
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/635434588179551596_2048.jpg?v=1774151709&width=500" alt="Mouse Pad"><div class="product-info"><h4>Gaming Mouse Pad — Dad &amp; Child</h4><div class="product-price">$15.99</div><button class="add-btn">Add to Cart</button></div></div>
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/1646462764471990179_2048.jpg?v=1774150544&width=500" alt="Infant Bodysuit"><div class="product-info"><h4>Infant Bodysuit — Daddy &amp; Me</h4><div class="product-price">$17.55</div><button class="add-btn">Add to Cart</button></div></div>
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/11363213228107802688_2048.jpg?v=1774149524&width=500" alt="Diaper Backpack"><div class="product-info"><h4>Dad-Friendly Diaper Backpack</h4><div class="product-price">$65.38</div><button class="add-btn">Add to Cart</button></div></div>
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/5740879141178724598_2048.jpg?v=1774149378&width=500" alt="Oval Necklace"><div class="product-info"><h4>Oval Necklace — Teardrop Pendant</h4><div class="product-price">$23.99</div><button class="add-btn">Add to Cart</button></div></div>
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/10674626865411006287_1200.jpg?v=1773975171&width=500" alt="Sticker"><div class="product-info"><h4>Father &amp; Child Kiss-Cut Sticker</h4><div class="product-price">$3.99</div><button class="add-btn">Add to Cart</button></div></div>
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/5303268507898747960_2048.jpg?v=1774062369&width=500" alt="Vinyl Sticker"><div class="product-info"><h4>Vinyl Sticker — Kiss-Cut Decal</h4><div class="product-price">$6.99</div><button class="add-btn">Add to Cart</button></div></div>
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/16655843196205876858_2048.jpg?v=1774063087&width=500" alt="Phone Case"><div class="product-info"><h4>Dad4Life Magnetic Phone Case</h4><div class="product-price">$30.99</div><button class="add-btn">Add to Cart</button></div></div>
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/5012377971900867796_2048.jpg?v=1774150313&width=500" alt="Kids Tee"><div class="product-info"><h4>Kids Tee — Dad 4 Life Graphic</h4><div class="product-price">$32.08</div><button class="add-btn">Add to Cart</button></div></div>
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/8901017795193881287_2048.jpg?v=1774062849&width=500" alt="Hero Dad Tee"><div class="product-info"><h4>Hero Dad Graphic Tee</h4><div class="product-price">$27.71</div><button class="add-btn">Add to Cart</button></div></div>
+      <div class="product-card"><img class="product-img" src="https://dad4life.ca/cdn/shop/files/6572978945860588625_2048.jpg?v=1773975232&width=500" alt="Gift Card"><div class="product-info"><h4>Dad4Life Gift Card</h4><div class="product-price">from $10.00</div><button class="add-btn">Shop Now</button></div></div>
+    </div>
+  </section>
+
+  <!-- ===== QUOTE BANNER ===== -->
+  <div class="quote-banner">
+    <blockquote>"Some people don't believe in heroes — but they haven't met my dad."</blockquote>
+    <cite>— The Dad4Life Movement</cite>
+  </div>
+
+  <!-- ===== ABOUT / OUR STORY ===== -->
+  <section class="about-section" id="our-story">
+    <div class="about-inner">
+      <div class="about-img-wrap">
+        <img class="about-img" src="https://dad4life.ca/cdn/shop/files/1774295549194.png?v=1774295593&width=3840" alt="The man behind Dad4Life">
+        <div class="about-badge">DAD4LIFE<br>MOVEMENT<br>&#127758; Worldwide</div>
+      </div>
+      <div class="about-text">
+        <span class="tag">Our Story</span>
+        <h2>Born from<br>Love &amp; Loss</h2>
+        <div class="about-quote">"Some people don't believe in heroes — but they haven't met my dad."</div>
+        <p>Last year, I lost my father. He was my rock, the definition of hardworking, and the inspiration behind everything I do. In his honor, I started Dad4Life.</p>
+        <p>We aren't just a clothing brand. We are a reminder to every father out there — the ones waking up at 5 AM, working double shifts, and doing their best to show up for their kids — that <strong>you are seen, you are appreciated, and you are part of a brotherhood.</strong></p>
+        <p class="about-founder">Just a simple 42 year old dad and City bus Driver, trying to get out the 9 to 5 to have more time with my kids. Hope you like it 😉</p>
+        <p class="about-cta">The Dad4Life movement is going worldwide. Join us. Never give up. 💪</p>
+        <button class="btn-primary">Join the Movement</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="newsletter">
+    <h2>Join the Brotherhood</h2>
+    <p>Get exclusive deals, new arrivals, and inspiration for dads — straight to your inbox.</p>
+    <div class="email-form">
+      <input type="email" placeholder="Enter your email address">
+      <button>Subscribe</button>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <span class="footer-logo">DAD<span>4</span>LIFE</span>
+        <p class="footer-about">A movement for every hardworking dad. Wear the legacy. Support dads everywhere. Born in Canada — built for the world.</p>
+        <div class="footer-social">
+          <a class="social-icon" href="https://www.facebook.com/share/189dg2dv68/" target="_blank">f</a>
+          <a class="social-icon" href="https://youtube.com/@nathdogg2017" target="_blank">yt</a>
+          <a class="social-icon" href="https://www.tiktok.com/@nathdogg2017" target="_blank">tk</a>
+          <a class="social-icon" href="https://x.com/benoit_gau44576" target="_blank">x</a>
+          <a class="social-icon" href="https://pin.it/RZHBNLY7g" target="_blank">pin</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">Apparel</a></li>
+          <li><a href="#">Gifts &amp; Accessories</a></li>
+          <li><a href="#">Home &amp; Living</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Best Sellers</a></li>
+          <li><a href="#">Gift Cards</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns &amp; Refunds</a></li>
+          <li><a href="#">Track Your Order</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">The Movement</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Wholesale</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Dad4Life. All rights reserved. Built for dads everywhere.</span>
+      <div>
+        <a href="https://dad4life.ca/policies/privacy-policy">Privacy Policy</a>
+        <a href="https://dad4life.ca/policies/refund-policy">Refund Policy</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
